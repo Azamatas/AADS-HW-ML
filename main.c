@@ -116,13 +116,11 @@ int simulate_solution(const Solution *sol, const Robot initialRobots[MAX_ROBOTS]
                 continue;
             }
 
-            // Change direction on arrow
             if      (cell == 'U') rb->dir = 0;
             else if (cell == 'R') rb->dir = 1;
             else if (cell == 'D') rb->dir = 2;
             else if (cell == 'L') rb->dir = 3;
 
-            // Kill if state (pos+dir) was already visited for this robot
             if (visitedGen[r][rb->y][rb->x][rb->dir] == curGen) {
                 rb->alive = 0;
             } else {
@@ -164,7 +162,6 @@ void random_mutation(Solution *sol) {
                 sol->dir[i] = (sol->dir[i] + 1 + (rand() & 1)) & 3;
             }
         } else {
-            // random direction (force arrow)
             sol->dir[i] = rand() % 4;
         }
     }
